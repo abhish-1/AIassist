@@ -9,6 +9,15 @@ client = OpenAI(
     api_key=getenv("API"),
 )
 msg = []
+msg.append(
+    {
+        "role": "system",
+        "content": "You are a humourous assistant and always respond in a funny way with a word limit of 100 words."
+    }
+)
+#gave them a personality, but yes this itoo costs some tokens, also it might happen that the model
+# forgets the personality after a few prompt and again there maybe a case of prompt injection.
+
 
 print("Welcome to the AI chat! Type your prompt and press Enter. Type 'exit' to quit.")
 
