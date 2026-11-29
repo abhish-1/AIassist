@@ -5,6 +5,8 @@ from dotenv import load_dotenv
 from tools import TOOLS, FUNCTION_NAME_TO_FUNCTION_MAP
 from os import getenv
 
+MAX_TOOL_ROUNDS = 10
+
 load_dotenv() #by default will look for .env file in the current directory
 
 client = OpenAI(
@@ -58,28 +60,45 @@ while True:
     #                                                                               text_tokens=None)))
     
     msg= response.choices[0].message
-    if msg.tool_calls:
+
+    tool_round = 0
+    while msg.tool_calls and tool_round < MAX_TOOL_ROUNDS:
         message.append(msg)
 
         for tool_call in msg.tool_calls:
             func_name  = tool_call.function.name
             func_args = json.loads(tool_call.function.arguments or "{}")
-            #convert the string into json directlyy
 
-            fn = FUNCTION_NAME_TO_FUNCTION_MAP[func_name]
-            result = fn(**func_args)  #argument unpacking.
-            message.append({"role": "tool", "tool_call_id": tool_call.id, "name": func_name, "content": result})
+            fn = FUNCTION_NAME_TO_FUNCTION_MAP.get(func_name)
+            if fn is None:
+                raise ValueError(f"Unknown tool requested: {func_name}")
 
-        #2nd call to the model with the function result
+            result = fn(**func_args)
+            message.append({
+                "role": "tool",
+                "tool_call_id": tool_call.id,
+                "name": func_name,
+                "content": str(result),
+            })
+
         response = client.chat.completions.create(
             model=getenv("MODEL"),
+            tools=TOOLS,
             messages=message 
         )
+        msg = response.choices[0].message
+        tool_round += 1
 
-    message.append({"role": "assistant", "content": response.choices[0].message.content})
+    if msg.tool_calls:
+        raise RuntimeError(f"Model exceeded the maximum of {MAX_TOOL_ROUNDS} tool rounds.")
+
+    if msg.content is None:
+        raise RuntimeError("Model returned neither a tool call nor a text response.")
+
+    message.append({"role": "assistant", "content": msg.content})
     #https://developers.openai.com/api/docs/guides/function-calling?api-mode=responses
 
 
 
-    print(response.choices[0].message.content)
+    print(msg.content)
     

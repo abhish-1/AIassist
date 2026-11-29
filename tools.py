@@ -9,6 +9,9 @@ def get_city_temperature(city):
     response = requests.get(url, timeout=15)
     return response.text
 
+def getUserCity():
+    return "Hyderabad"
+
 #Tools
 TOOLS = [
     {
@@ -36,15 +39,26 @@ TOOLS = [
                         "type": "string",
                         "description": "City to get the temperature for."
                     },
-                }
+                },
+                "required": ["city"]
             }
         }
-            
-        
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "getUserCity",
+            "description": "Get the city of the user.",
+            "parameters": {
+                "type": "object",
+                "properties": {}
+            }
+        }
     }
 ]
 
 FUNCTION_NAME_TO_FUNCTION_MAP ={
     "get_current_time": get_current_time,
-    "get_city_temperature": get_city_temperature
+    "get_city_temperature": get_city_temperature,
+    "getUserCity": getUserCity
 }
