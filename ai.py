@@ -1,8 +1,6 @@
-import json
-
 from openai import OpenAI
 from dotenv import load_dotenv
-from tools import TOOLS, FUNCTION_NAME_TO_FUNCTION_MAP
+from tools import TOOLS, run_tool
 from os import getenv
 
 MAX_TOOL_ROUNDS = 10
@@ -40,7 +38,6 @@ while True:
 
     # VIMP https://imgs.search.brave.com/ZiWh4dZo1EO7ZjztcyuYcApw5T4lfCZefo8-9zb6xiE/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9jZG4u/b3BlbmFpLmNvbS9B/UEkvZG9jcy9pbWFn/ZXMvZnVuY3Rpb24t/Y2FsbGluZy1kaWFn/cmFtLXN0ZXBzLnBu/Zw
 
-    #print(response.choices[0].message.content)
 
     # ChatCompletion(id='chatcmpl-616', choices=[
     #     Choice(finish_reason='stop', index=0, logprobs=None, 
@@ -66,18 +63,11 @@ while True:
         message.append(msg)
 
         for tool_call in msg.tool_calls:
-            func_name  = tool_call.function.name
-            func_args = json.loads(tool_call.function.arguments or "{}")
 
-            fn = FUNCTION_NAME_TO_FUNCTION_MAP.get(func_name)
-            if fn is None:
-                raise ValueError(f"Unknown tool requested: {func_name}")
-
-            result = fn(**func_args)
+            result = run_tool(tool_call)  # Call the tool and get the result
             message.append({
                 "role": "tool",
                 "tool_call_id": tool_call.id,
-                "name": func_name,
                 "content": str(result),
             })
 
