@@ -16,3 +16,8 @@ and fixes in each change.
 - Add humorous personality to AI assistant responses ([`a25a1d4`](https://github.com/abhish-1/AIassist/commit/a25a1d42fc63a7ffae24048d0dadd726c0d920f1))
 - Add tools for time retrieval and city temperature fetching ([`ffe21ed`](https://github.com/abhish-1/AIassist/commit/ffe21ed0dcf1d20f03b609554ce1ef1cfdb0df93))
 - Merge branch 'main' of https://github.com/abhish-1/AIassist ([`4f47040`](https://github.com/abhish-1/AIassist/commit/4f47040f063db202470464cf2e2250ad93e4d213))
+
+### 2026-11-29
+
+- feat: implement user city retrieval and enhance tool call handling ([`1d6748d`](https://github.com/abhish-1/AIassist/commit/1d6748dc426fe7f71d8b56cbd5436372a82bf4c4))
+- Merge branch 'main' of https://github.com/abhish-1/AIassist ([`5eb19b2`](https://github.com/abhish-1/AIassist/commit/5eb19b2dad861340c6998fb7954db0e6aae3fc77))
