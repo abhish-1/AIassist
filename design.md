@@ -21,3 +21,8 @@ and fixes in each change.
 
 - feat: implement user city retrieval and enhance tool call handling ([`1d6748d`](https://github.com/abhish-1/AIassist/commit/1d6748dc426fe7f71d8b56cbd5436372a82bf4c4))
 - Merge branch 'main' of https://github.com/abhish-1/AIassist ([`5eb19b2`](https://github.com/abhish-1/AIassist/commit/5eb19b2dad861340c6998fb7954db0e6aae3fc77))
+
+### 2026-11-30
+
+- feat: enhance tool execution with error handling and logging ([`09aaf01`](https://github.com/abhish-1/AIassist/commit/09aaf010a75306c3c2bb870533d95d2f500f2079))
+- Merge branch 'main' of https://github.com/abhish-1/AIassist ([`23c6c9d`](https://github.com/abhish-1/AIassist/commit/23c6c9da9879d7337ccc924249c46f82d3dded56))
