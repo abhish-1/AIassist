@@ -2,6 +2,7 @@ from datetime import datetime
 import json
 import requests
 from Utilities.utilities import log
+from types import SimpleNamespace
 
 def get_current_time():
     return datetime.now().strftime("%Y-%m-%d %H:%M:%S")
@@ -15,10 +16,11 @@ def get_city_temperature(city):
 def getUserCity():
     return "Hyderabad"
 
+# take in the function name and the parameters and run the function and return the result but firstly break it into a function and uses it to fetch result and return it
 def run_tool(tool_call):
-    func_name  = tool_call.function.name
+    func_name = tool_call["function"]["name"]
     try:
-        func_args = json.loads(tool_call.function.arguments or "{}")
+        func_args = json.loads(tool_call["function"]["arguments"] or "{}")
         log(f"Running tool: {func_name} with arguments: {func_args}")
         fn = FUNCTION_NAME_TO_FUNCTION_MAP.get(func_name)
         
@@ -28,7 +30,62 @@ def run_tool(tool_call):
         result = f"Error: {str(e)}"
     log(f"Tool {func_name} returned: {result}")
     return result
+
+
+def streamProcessor(stream,message,calls,chunkContent,finish_reason):
+    for chunk in stream:
+        if not chunk.choices:
+            continue
+
+        delta = chunk.choices[0].delta
+
+        chunkContent += delta.content or ""
+        if delta.content:
+                print(delta.content, end="", flush=True)  #no printing here as it will be printed in the next stream after tool execution
+        
+        if chunk.choices[0].finish_reason:
+            finish_reason = chunk.choices[0].finish_reason
+
+        for tc in (delta.tool_calls or []):
+            obj = calls.setdefault(
+                tc.index,
+                SimpleNamespace(id=None, function=SimpleNamespace(name="", arguments="")),
+            )
+
+            if tc.id:
+                obj.id = tc.id
+            if tc.function and tc.function.name:
+                obj.function.name += tc.function.name
+            if tc.function and tc.function.arguments:
+                obj.function.arguments += tc.function.arguments
+
+    return chunkContent, finish_reason
                 
+def helper(calls, calls_list, chunkContent, finish_reason, message):
+    for key in sorted(calls):
+        tool_call = calls[key]
+
+        calls_list.append({
+            "id": tool_call.id,
+            "type": "function",
+            "function": {
+                "name": tool_call.function.name,
+                "arguments": tool_call.function.arguments
+            }
+        })
+
+    if finish_reason == "tool_calls":
+        message.append({
+            "role": "assistant",
+            "content": chunkContent or None,
+            "tool_calls": calls_list
+        })
+    else:
+        message.append({
+            "role": "assistant",
+            "content": chunkContent or None
+        })
+    
 
 #Tools
 TOOLS = [
