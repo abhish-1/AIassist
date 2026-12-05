@@ -18,3 +18,6 @@
             prompt_tokens_details=PromptTokensDetails(audio_tokens=None, cache_write_tokens=None, cached_tokens=34, image_tokens=None,                                             text_tokens=None)))
     
     https://developers.openai.com/api/docs/guides/function-calling?api-mode=responses
+
+
+

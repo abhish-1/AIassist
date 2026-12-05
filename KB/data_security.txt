@@ -1,0 +1,3 @@
+Sample policy: Store company information only in approved systems and services.
+Use strong authentication and never share passwords or access tokens.
+Report suspected data loss, phishing, or unauthorized access promptly to IT.

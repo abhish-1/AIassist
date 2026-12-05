@@ -1,0 +1,4 @@
+Sample policy: Employees should request planned time off through the company leave system.
+Managers review requests based on staffing needs and applicable local requirements.
+For unexpected absences, notify your manager as soon as reasonably possible.
+Every employee gets a total of 20 leaves in a year

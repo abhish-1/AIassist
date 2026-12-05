@@ -1,0 +1,3 @@
+Sample policy: Employees may work remotely with approval from their manager.
+Employees should be reachable during their agreed working hours.
+Company devices and accounts must be used according to security guidelines.
