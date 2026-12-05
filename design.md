@@ -26,3 +26,8 @@ and fixes in each change.
 
 - feat: enhance tool execution with error handling and logging ([`09aaf01`](https://github.com/abhish-1/AIassist/commit/09aaf010a75306c3c2bb870533d95d2f500f2079))
 - Merge branch 'main' of https://github.com/abhish-1/AIassist ([`23c6c9d`](https://github.com/abhish-1/AIassist/commit/23c6c9da9879d7337ccc924249c46f82d3dded56))
+
+### 2026-12-03
+
+- feat: add streaming support and tool execution handling in AI chat ([`9257de8`](https://github.com/abhish-1/AIassist/commit/9257de8844d5d580d528bb573d3e481d8afa4270))
+- Merge branch 'main' of https://github.com/abhish-1/AIassist ([`2a088aa`](https://github.com/abhish-1/AIassist/commit/2a088aa506bd5c920d3151ff4e5ef612e684ede5))
