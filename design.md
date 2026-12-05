@@ -31,3 +31,8 @@ and fixes in each change.
 
 - feat: add streaming support and tool execution handling in AI chat ([`9257de8`](https://github.com/abhish-1/AIassist/commit/9257de8844d5d580d528bb573d3e481d8afa4270))
 - Merge branch 'main' of https://github.com/abhish-1/AIassist ([`2a088aa`](https://github.com/abhish-1/AIassist/commit/2a088aa506bd5c920d3151ff4e5ef612e684ede5))
+
+### 2026-12-05
+
+- feat: add knowledge base policies and relevant search functionality ([`d547bcd`](https://github.com/abhish-1/AIassist/commit/d547bcd16d6040a9d840fc31e2f7cf74ed7f7b71))
+- Merge branch 'main' of https://github.com/abhish-1/AIassist ([`b26f6e5`](https://github.com/abhish-1/AIassist/commit/b26f6e59d39037b8f144bdfe796bc2ee13404ef5))
