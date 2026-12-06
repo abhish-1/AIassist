@@ -3,6 +3,7 @@ import json
 import requests
 from Utilities.utilities import log
 from types import SimpleNamespace
+import relevantSearch
 
 def get_current_time():
     return datetime.now().strftime("%Y-%m-%d %H:%M:%S")
@@ -31,6 +32,8 @@ def run_tool(tool_call):
     log(f"Tool {func_name} returned: {result}")
     return result
 
+def getRelevantDocuments(query, top_k=3):
+    return relevantSearch.getRelevantDocuments(query)
 
 def streamProcessor(stream,message,calls,chunkContent,finish_reason):
     for chunk in stream:
@@ -129,11 +132,35 @@ TOOLS = [
                 "properties": {}
             }
         }
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "getRelevantDocuments",
+            "description": "Retrieves relevant documents based on the provided query related to leaves in the company.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "query": {
+                        "type": "string",
+                        "description": "The query to search for relevant documents."
+                    },
+                    "top_k": {
+                        "type": "integer",
+                        "description": "Number of top relevant documents to retrieve.",
+                        "default": 3
+                    }
+                },
+                "required": ["query"]
+            }
+        }
+
     }
 ]
 
 FUNCTION_NAME_TO_FUNCTION_MAP ={
     "get_current_time": get_current_time,
     "get_city_temperature": get_city_temperature,
-    "getUserCity": getUserCity
+    "getUserCity": getUserCity,
+    "getRelevantDocuments": getRelevantDocuments
 }

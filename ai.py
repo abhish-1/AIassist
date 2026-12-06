@@ -15,7 +15,7 @@ client = OpenAI(
 message = [] 
 message.append({
     "role": "system",
-    "content": "You are a humourous assistant and always respond in a funny way with a word limit of 100 words."
+    "content": "You are a assistant and always respond in a straight forward way with a word limit of 100 words."
 })
 
 print("Welcome to the AI chat! Type your prompt and press Enter. Type 'exit' to quit.")

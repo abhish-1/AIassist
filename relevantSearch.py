@@ -1,10 +1,9 @@
 from openai import OpenAI
 import numpy as np
 import os
+import json
 from os import getenv
 from dotenv import load_dotenv
-
-from tools import TOOLS
 
 load_dotenv()
 
@@ -13,83 +12,83 @@ client = OpenAI(
     api_key=getenv("API")
 )
 
-documents=[]
+def addEmbeddings(chunks):
+    embedding_model = getenv("TEXT_EMBEDDING_MODEL")
+    for start in range(0, len(chunks), 3):
+        batch = chunks[start:start + 3]
+        response = client.embeddings.create(
+            model=embedding_model,
+            input=[chunk["text"] for chunk in batch]
+        )
+        for item in response.data:
+            batch[item.index]["embedding"] = item.embedding
+    return chunks
+
+
+
 def load_documents(folder_path):
+    documents = []
     for name in sorted(os.listdir(folder_path)):
         if not name.endswith(".txt"):
             continue
-        path = os.path.join(folder_path,name)
-        with open (path, "r", encoding = "utf-8") as f:
+        path = os.path.join(folder_path, name)
+        with open(path, "r", encoding="utf-8") as f:
             content = f.read()
             documents.append({
-                "source": name, 
+                "source": name,
                 "content": content})
-    return documents
-
-#loaded the entire document set 
-
-def addEmbeddings(documents, embedding_model):
-    for doc in documents:
-        response = client.embeddings.create(
-            model=embedding_model,
-            input=doc["content"]
-        )
-        doc["embedding"] = response.data[0].embedding
-
-load_documents(getenv("KNOWLEDGE_FOLDER"))
-
-embedding_model = getenv("TEXT_EMBEDDING_MODEL")
-addEmbeddings(documents, embedding_model)
-
-result=[]
-def getRelevantDocuments(query, documents, embedding_model, top_k=3):
-    response = client.embeddings.create(
-        model = embedding_model,
-        input = query
-    )
-    embeddingQ= response.data[0].embedding
+    return makeChunks(documents)
     
+
+
+def makeChunks(documents, chunk_size=100):
+    chunks = []
     for doc in documents:
-        score = np.dot(embeddingQ, doc["embedding"]) / (
-    np.linalg.norm(embeddingQ) * np.linalg.norm(doc["embedding"])
-)
-        result.append({
+        for start in range(0, len(doc["content"]), chunk_size):
+            chunks.append({
+                "source": doc["source"],
+                "text": doc["content"][start:start + chunk_size]
+            })
+
+    return addEmbeddings(chunks) 
+
+
+def getRelevantDocuments(query):
+    embedding_model = getenv("TEXT_EMBEDDING_MODEL")
+    if os.path.exists("embeddings.json"):
+        with open("embeddings.json", "r", encoding="utf-8") as f:
+            content=f.read()
+
+    else:
+        content = ""
+
+    if(not content.strip()):
+        chunks = load_documents(getenv("KNOWLEDGE_FOLDER"))
+
+        with open ("embeddings.json", "w", encoding="utf-8") as f:
+            json.dump(chunks,f)
+
+    else:
+        chunks = json.loads(content)
+
+    response = client.embeddings.create(
+        model=embedding_model,
+        input=query
+    )
+    queryEmbedding = response.data[0].embedding
+    results = []
+    for chunk in chunks:
+        score = np.dot(queryEmbedding, chunk["embedding"]) / (
+            np.linalg.norm(queryEmbedding) * np.linalg.norm(chunk["embedding"])
+        )
+        results.append({
             "score": float(score),
-            "source":doc["source"],
-            "text":doc["content"],
-            "size":len(doc["content"])
+            "source": chunk["source"],
+            "text": chunk["text"]
         })
 
-    result.sort(key=lambda rec:rec["score"], reverse = True)
 
-getRelevantDocuments("How many leaves do I have in a year", documents, embedding_model, top_k=3)
-client = OpenAI(
-    base_url=getenv("BASE_URL"),
-    api_key=getenv("API"),
-)    
+    results.sort(key=lambda rec: rec["score"], reverse=True)
+    return results[:3] 
 
-response = client.chat.completions.create(
-    model = getenv("MODEL"),
-    # tools = TOOLS,
-    messages = [
-        {
-            "role": "user",
-            "content": "I want to know about leaves in a year"
-        },
-        {
-            "role": "assistant",
-            "content": "Sure! I can help you with that. Let me fetch the relevant information for you."
-        },
-        {
-            "role": "user",
-            "content": "How many leaves do I have in a year"
-        }, 
-        {
-            "role": "assistant",
-            "content": result[:3][0]["text"]
-        }
-    ]
-)
-
-print(response.choices[0].message.content)
 
