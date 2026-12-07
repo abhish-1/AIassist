@@ -41,3 +41,8 @@ and fixes in each change.
 
 - Refactor code structure for improved readability and maintainability ([`a3e4b0c`](https://github.com/abhish-1/AIassist/commit/a3e4b0c3bdc7f242a775bc0dc9bd898f4b742f05))
 - Merge branch 'main' of https://github.com/abhish-1/AIassist ([`2fafd98`](https://github.com/abhish-1/AIassist/commit/2fafd98b9b0280a86e5234f8a6cd381aeef310bc))
+
+### 2026-12-07
+
+- feat: implement new document retrieval system using chromaDB and rag ([`3100f78`](https://github.com/abhish-1/AIassist/commit/3100f781447ef2f32d4393d2b636a7e2849ed90e))
+- Merge branch 'main' of https://github.com/abhish-1/AIassist ([`84d6ab8`](https://github.com/abhish-1/AIassist/commit/84d6ab85e68d14ddef999b80ddb186bfd9f6bd1b))
