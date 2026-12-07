@@ -49,7 +49,7 @@ def makeChunks(documents, chunk_size=100):
                 "source": doc["source"],
                 "text": doc["content"][start:start + chunk_size]
             })
-
+            
     return addEmbeddings(chunks) 
 
 

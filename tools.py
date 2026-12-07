@@ -3,7 +3,8 @@ import json
 import requests
 from Utilities.utilities import log
 from types import SimpleNamespace
-import relevantSearch
+import chromaDBTest
+import rag
 
 def get_current_time():
     return datetime.now().strftime("%Y-%m-%d %H:%M:%S")
@@ -33,7 +34,8 @@ def run_tool(tool_call):
     return result
 
 def getRelevantDocuments(query, top_k=3):
-    return relevantSearch.getRelevantDocuments(query)
+    # return rag.getRelevantDocuments(query)
+    return chromaDBTest.getDetails(query)
 
 def streamProcessor(stream,message,calls,chunkContent,finish_reason):
     for chunk in stream:
