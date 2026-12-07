@@ -36,3 +36,8 @@ and fixes in each change.
 
 - feat: add knowledge base policies and relevant search functionality ([`d547bcd`](https://github.com/abhish-1/AIassist/commit/d547bcd16d6040a9d840fc31e2f7cf74ed7f7b71))
 - Merge branch 'main' of https://github.com/abhish-1/AIassist ([`b26f6e5`](https://github.com/abhish-1/AIassist/commit/b26f6e59d39037b8f144bdfe796bc2ee13404ef5))
+
+### 2026-12-06
+
+- Refactor code structure for improved readability and maintainability ([`a3e4b0c`](https://github.com/abhish-1/AIassist/commit/a3e4b0c3bdc7f242a775bc0dc9bd898f4b742f05))
+- Merge branch 'main' of https://github.com/abhish-1/AIassist ([`2fafd98`](https://github.com/abhish-1/AIassist/commit/2fafd98b9b0280a86e5234f8a6cd381aeef310bc))
