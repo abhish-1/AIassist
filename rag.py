@@ -38,8 +38,6 @@ def load_documents(folder_path):
                 "source": name,
                 "content": content})
     return makeChunks(documents)
-    
-
 
 def makeChunks(documents, chunk_size=100):
     chunks = []
