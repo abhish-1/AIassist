@@ -37,24 +37,38 @@ def getRelevantDocuments(query, top_k=3):
     # return rag.getRelevantDocuments(query)
     return chromaDBTest.getDetails(query)
 
-def streamProcessor(stream,message,calls,chunkContent,finish_reason):
+# stream -> is the stream from the LLM (its in parts)
+# calls -> is the dictionary that contains all teh tool calls eg if ther are two tools to be called.
+# {
+#     0 : tool_1
+#     1 : tool_2
+# }
+
+# chunkContent -> is the actual entire content that is coming in parts
+# finish_reason -> if the output stream ends with completion or a new tool call, bcoz in case of a tool call weil have to do teh tool loop again.
+
+def streamProcessor(stream,calls,chunkContent,finish_reason):
     for chunk in stream:
         if not chunk.choices:
             continue
 
-        delta = chunk.choices[0].delta
+        delta = chunk.choices[0].delta # it is the part that has come in here in one flow.
 
-        chunkContent += delta.content or ""
+        chunkContent += delta.content or "" # "" is added bcoz at times the output is none which is something you dont want to add.
         if delta.content:
-                print(delta.content, end="", flush=True)  #no printing here as it will be printed in the next stream after tool execution
+            print(delta.content, end="", flush=True)  # printing here as it will be printed in the next stream after tool execution
         
         if chunk.choices[0].finish_reason:
-            finish_reason = chunk.choices[0].finish_reason
+            finish_reason = chunk.choices[0].finish_reason 
+            # updates the finish reason. 
 
         for tc in (delta.tool_calls or []):
-            obj = calls.setdefault(
-                tc.index,
-                SimpleNamespace(id=None, function=SimpleNamespace(name="", arguments="")),
+                # setdefault is a function that either creates a new dictionary element
+                # or return is it already exisits. Why use it here ? cuz in case it exisits we will update it more
+                # from the flow of the stream.
+            obj = calls.setdefault( tc.index,SimpleNamespace(id=None, function=SimpleNamespace(name="", arguments="")),
+
+                # SimpleNamespace is a py utility whose attricutes can be attained using "." operator
             )
 
             if tc.id:
@@ -63,9 +77,13 @@ def streamProcessor(stream,message,calls,chunkContent,finish_reason):
                 obj.function.name += tc.function.name
             if tc.function and tc.function.arguments:
                 obj.function.arguments += tc.function.arguments
+                # so here we are accumulating the function name, args, index.
 
-    return chunkContent, finish_reason
-                
+    return chunkContent, finish_reason 
+
+# the job of the above function is to create the required data for our use ( chunksContent, finish reason, calls)
+
+
 def helper(calls, calls_list, chunkContent, finish_reason, message):
     for key in sorted(calls):
         tool_call = calls[key]
@@ -90,7 +108,8 @@ def helper(calls, calls_list, chunkContent, finish_reason, message):
             "role": "assistant",
             "content": chunkContent or None
         })
-    
+# This helper function is responsible to list out the tool calls from "calls"
+# to calls_list. In streamprocessor we were just trying to build the toolcalls incrementally from the stream
 
 #Tools
 TOOLS = [

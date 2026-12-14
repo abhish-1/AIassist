@@ -24,8 +24,7 @@ def addEmbeddings(chunks):
             batch[item.index]["embedding"] = item.embedding
     return chunks
 
-
-
+# takes up all the files that are present in the folder and appends them in a single file in a dictionary form as source : , content:
 def load_documents(folder_path):
     documents = []
     for name in sorted(os.listdir(folder_path)):
@@ -51,8 +50,9 @@ def makeChunks(documents, chunk_size=100):
     return addEmbeddings(chunks) 
 
 
-def getRelevantDocuments(query):
+def getRelevantDocuments(query): #returns top 3 relevant chunks related to the query.
     embedding_model = getenv("TEXT_EMBEDDING_MODEL")
+    # checks if the file exists or not already that has the embedding wrna phir s bnana pdega.
     if os.path.exists("embeddings.json"):
         with open("embeddings.json", "r", encoding="utf-8") as f:
             content=f.read()
@@ -60,9 +60,9 @@ def getRelevantDocuments(query):
     else:
         content = ""
 
-    if(not content.strip()):
-        chunks = load_documents(getenv("KNOWLEDGE_FOLDER"))
-
+    if(not content.strip()): # runs if content is blank or has only whitespaces.
+        chunks = load_documents(getenv("KNOWLEDGE_FOLDER")) # its  a chain function returns you the embedding of chunks of 100 words at one time.
+        # okay so we are creating the embedding of the chunk in this file "embedding.json"
         with open ("embeddings.json", "w", encoding="utf-8") as f:
             json.dump(chunks,f)
 

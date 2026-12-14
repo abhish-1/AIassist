@@ -12,8 +12,6 @@ collection.add(
     ]
 )
 def getDetails(query):
-    print()
-    print()
     result = collection.query(
         query_texts = [query],
         n_results = 1

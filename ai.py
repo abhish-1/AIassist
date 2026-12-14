@@ -14,7 +14,7 @@ client = OpenAI(
     api_key=getenv("API"),
 )
 
-message = [] 
+message = []
 message.append({
     "role": "system",
     "content": "You are a assistant and always respond in a straight forward way with a word limit of 100 words."
@@ -49,17 +49,17 @@ while True:
         break
 
     #Now user can also send command like /new, /chats, /resume, /NEW, /CHATS etc
-    command= user_input().strip().lower()
+    command = user_input.strip().lower()
 
     if command == "/new":
         message = []
         print("Started a new chat, the old one is still saved.")
         continue
 
-    if command == "/chats":
+    if command == "/chats": 
         chats = list_chats()
         if chats:
-            show_chats(chat)
+            show_chats(chats)
         else:
             print("No saved chats yet")
             continue       
@@ -97,20 +97,23 @@ while True:
         stream=True
     )
   
-    chunkContent = ""
+    chunkContent = "" # a string, immutable structure in python
     calls = {}
     finish_reason = None 
-    # while streaming this value comes at the end as a whole and not in parts
+    # while streaming finish_reason comes at the end as a whole and not in parts
 
-    # First stream
+    # First stream -> the reason we have chunkcontent and  finishreason as return variables bocz both are 
+    # string and strings are immutable in py, if we make changes inside the function they wont persist
+    # better to return both of these.
+
     chunkContent, finish_reason = streamProcessor(
-        stream, message, calls, chunkContent, finish_reason
+        stream, calls, chunkContent, finish_reason
     )
     
     calls_list = [] # store the tool calls in a list to be sent to the model in the next round
 
     helper(calls, calls_list, chunkContent, finish_reason, message)
-
+    # iT JUST creates the call_list to list the tool required.
     final_response = chunkContent
     tool_round = 0
 
