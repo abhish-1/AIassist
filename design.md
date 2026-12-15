@@ -56,3 +56,8 @@ and fixes in each change.
 
 - refactor: clean up code formatting and improve comments for clarity ([`80cd3b5`](https://github.com/abhish-1/AIassist/commit/80cd3b5aca86aced0532b64238631cc726302d47))
 - Merge branch 'main' of https://github.com/abhish-1/AIassist ([`0d6cc9d`](https://github.com/abhish-1/AIassist/commit/0d6cc9dca4913a47f2149c5544575f9ac6a262bf))
+
+### 2026-12-15
+
+- feat: add structured output functionality using Ollama and OpenAI ([`88e9364`](https://github.com/abhish-1/AIassist/commit/88e936449f9957045a4afbfc9dc5269e50b44051))
+- Merge branch 'main' of https://github.com/abhish-1/AIassist ([`5913c1b`](https://github.com/abhish-1/AIassist/commit/5913c1bc74ab9925f9809943e5b271e209506bf4))
