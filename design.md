@@ -51,3 +51,8 @@ and fixes in each change.
 
 - feat: enhance chat functionality with chat management features ([`d2c73fb`](https://github.com/abhish-1/AIassist/commit/d2c73fb24d7c69b4ec24ed0568cb7dd43a4c5be3))
 - Merge branch 'main' of https://github.com/abhish-1/AIassist ([`5ff3c0c`](https://github.com/abhish-1/AIassist/commit/5ff3c0c7bd679254deb8e508c70616769ae4eb18))
+
+### 2026-12-14
+
+- refactor: clean up code formatting and improve comments for clarity ([`80cd3b5`](https://github.com/abhish-1/AIassist/commit/80cd3b5aca86aced0532b64238631cc726302d47))
+- Merge branch 'main' of https://github.com/abhish-1/AIassist ([`0d6cc9d`](https://github.com/abhish-1/AIassist/commit/0d6cc9dca4913a47f2149c5544575f9ac6a262bf))
