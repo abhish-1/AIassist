@@ -61,3 +61,8 @@ and fixes in each change.
 
 - feat: add structured output functionality using Ollama and OpenAI ([`88e9364`](https://github.com/abhish-1/AIassist/commit/88e936449f9957045a4afbfc9dc5269e50b44051))
 - Merge branch 'main' of https://github.com/abhish-1/AIassist ([`5913c1b`](https://github.com/abhish-1/AIassist/commit/5913c1bc74ab9925f9809943e5b271e209506bf4))
+
+### 2026-12-18
+
+- feat: implement MCP architecture with client-server model and add utility server for time retrieval ([`fd14530`](https://github.com/abhish-1/AIassist/commit/fd14530cfd137c289eb36ec3a32813df35a693ff))
+- Merge branch 'main' of https://github.com/abhish-1/AIassist ([`10ce177`](https://github.com/abhish-1/AIassist/commit/10ce177c26749896214b30a63f83b2c3977aad45))
