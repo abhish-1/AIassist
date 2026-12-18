@@ -22,10 +22,11 @@ response = chat(
     model = getenv("MODEL"),
     messages = [{
         "role": "user",
-        "content": "Tell me about India"
+        "content": "Tell me about canada"
     }],
     format= Country.model_json_schema(),
 )
-
+print("HI")
 country = Country.model_validate_json(response.message.content)
 print(country)
+print()

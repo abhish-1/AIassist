@@ -20,4 +20,35 @@
     https://developers.openai.com/api/docs/guides/function-calling?api-mode=responses
 
 
+MCP ->
 
+MOdel(LLM) Context( additional data to get things done like tool, data, prompt) Protocol( set of rules). It is basically an open standard that helps you connect seamlessly
+through AI system, softwares, tools.
+
+MCP has 3 components -> 
+1. Host (GPT)
+2. Client (More or less part of the host which helps in abstraction thus the communicating interface)
+3. Server (has accesss to the actual tool, resource, prompt box that gets things done)
+
+Why client altogether ?
+It helps in abstraction suppose  you have 3 servers like github, fileMgmt +1, now if you have 3 function for each say connect(), sendI/p(), get o/p() then its total of 
+3*3 = 9 pieces of crap code, while you can do abstraction and save repeated communication logic. There is 1:1 relationship between these client and servers. Host has 
+one to many relationship.
+
+class MCPCLIENT(){
+    connect(),
+    getI/P(),
+    sendI/P()
+}
+There are multiple to and fro between these few components.
+
+JSON_RPC is a protocol that allows intercommunication between two programs. USed by MCPs in case MCPClient want to contact to MCPServer or the otehr way round. ITS basically
+json to intercommunicate.
+
+MCP are stateless now, its actually a architectural choice now. There can be 2 different usecase for eg if you want to extract stock prices for stocks just prices or
+if you are trying to book a ticket when you put detials step by step. Helps in scaling and load balancing.
+MRT requests.
+FOr caching there are TTL and scopcaching too.
+
+ 2. Attention Mechanism (Q, K & V Matrices): 1:43:01 – 2:13:20 https://www.youtube.com/watch?v=G-l9gNeaYY4
+ http://ml.100xdevs.com/lab/#toy
